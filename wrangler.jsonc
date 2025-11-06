@@ -1,0 +1,31 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cf_ai_edge_memory_chat",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-08-15",
+
+  "ai": {
+    "binding": "AI"
+  },
+
+  "durable_objects": {
+    "bindings": [
+      { "name": "SESSIONS", "class_name": "SessionDO" }
+    ]
+  },
+
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SessionDO"]
+    }
+  ],
+
+  "workflows": [
+    {
+      "name": "summary-workflow",
+      "binding": "SUMMARY",
+      "class_name": "SummaryWorkflow"
+    }
+  ]
+}
